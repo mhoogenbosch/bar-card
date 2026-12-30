@@ -249,19 +249,22 @@ See [example](#200-default-layout-requires-card-mod). (**requires** [card-mod](h
 
 ## Installation
 
-Install via [HACS](https://hacs.xyz/) as a **custom repository** (this fork is not in the HACS default store;
-the default store entry points to the unmaintained upstream):
+Install from the [Marketplace](https://www.home-assistant.io/integrations/marketplace/) as a **custom repository** (this fork is not in the catalog; the entry
+there points to the unmaintained upstream):
 
-1. HACS → three-dots menu → *Custom repositories*
-2. Repository: `mhoogenbosch/bar-card`, type: *Dashboard*
+1. Settings → Marketplace → **Add from link** (upper right). The Marketplace asks you to connect GitHub for this.
+2. Enter `https://github.com/mhoogenbosch/bar-card` and select **Add**
 3. Install **Bar Card** — if you had the upstream `custom-cards/bar-card` installed, uninstall that one first
-   (both use the same `/hacsfiles/bar-card/` path).
+   (both use the same `bar-card` folder).
 
-HACS registers the dashboard resource automatically. When adding the resource manually it's **required** to
+The Marketplace is part of Home Assistant since 2026.11 and replaces HACS. On an older version: HACS → ⋮ →
+Custom repositories, with the same address as *Dashboard*.
+
+Both register the dashboard resource automatically. When adding the resource manually it's **required** to
 load this card as `module`:
 
 ```yaml
-- url: /hacsfiles/bar-card/bar-card.js
+- url: /local/community/bar-card/bar-card.js   # with HACS: /hacsfiles/bar-card/bar-card.js
   type: module
 ```
 
